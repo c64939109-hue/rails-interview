@@ -1,9 +1,16 @@
-<%= link_to 'Add Todo List', new_todo_list_path %>
+<%# Use `bin/dev` (not `bin/puma`) to start the app. It enables the Tailwind watcher and auto-rebuilds assets. %>
 
-<div>
+<%= render ButtonComponent.new(
+  text: "Add Todo List",
+  url: new_todo_list_path,
+  style: :primary
+) %>
+
+<div class="mt-3">
   <% @todo_lists.each do |todo_list| %>
     <div>
-      #<%= todo_list.id %> | <%= todo_list.name %>
+      <%= link_to "#{todo_list.id} | #{todo_list.name}", todo_list_path(todo_list),
+          class: "hover:underline" %>
     </div>
   <% end %>
 </div>

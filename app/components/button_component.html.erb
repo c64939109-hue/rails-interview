@@ -1,0 +1,20 @@
+<% if link? %>
+  <a href="<%= @url %>" class="<%= classes %>">
+    <%= @text %>
+  </a>
+<% else %>
+<% if @disabled %>
+    <button type="button" disabled class="<%= classes %>">
+      <%= @text %>
+    </button>
+  <% else %>
+    <%= form_with url: @url,
+                  method: @method,
+                  data: (@turbo ? { turbo_stream: true } : {}),
+                  class: "inline" do %>
+      <button type="submit" class="<%= classes %>">
+        <%= @text %>
+      </button>
+    <% end %>
+  <% end %>
+<% end %>

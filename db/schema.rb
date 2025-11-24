@@ -12,8 +12,20 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 20_230_404_162_028) do
+ActiveRecord::Schema[7.0].define(version: 20_251_118_202_620) do
+  create_table 'todo_items', force: :cascade do |t|
+    t.string 'name'
+    t.text 'description'
+    t.boolean 'completed', default: false
+    t.integer 'todo_list_id', null: false
+    t.datetime 'created_at', null: false
+    t.datetime 'updated_at', null: false
+    t.index ['todo_list_id'], name: 'index_todo_items_on_todo_list_id'
+  end
+
   create_table 'todo_lists', force: :cascade do |t|
     t.string 'name', null: false
   end
+
+  add_foreign_key 'todo_items', 'todo_lists'
 end

@@ -1,0 +1,15 @@
+<%= turbo_stream.replace "todo_items_list" do %>
+  <%= render partial: "todo_lists/items", locals: { items: @todo_list.todo_items } %>
+<% end %>
+
+<%= turbo_stream.replace "complete_all_button" do %>
+  <%= render ButtonComponent.new(
+    text: "Complete All",
+    url: todo_list_complete_all_path(@todo_list),
+    method: :post,
+    turbo: true,
+    style: :primary,
+    disabled: @todo_list.all_completed?
+  ) %>
+<% end %>
+

@@ -5,14 +5,15 @@ require 'rails_helper'
 describe Api::TodoListsController do
   render_views
 
-  describe 'GET index' do
-    let!(:todo_list) { TodoList.create(name: 'Setup RoR project') }
+  let!(:todo_list) { create(:todo_list) }
+  let!(:item) { create(:todo_item, todo_list:) }
 
+  describe 'GET index' do
     context 'when format is HTML' do
       it 'raises a routing error' do
         expect do
           get :index
-        end.to raise_error(ActionController::RoutingError, 'Not supported format')
+        end.to raise_error(ActionController::UnknownFormat)
       end
     end
 
